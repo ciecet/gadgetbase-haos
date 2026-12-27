@@ -1,0 +1,7 @@
+configuration:
+  server_url:
+    name: GadgetBase server 주소
+    description: 관리 화면의 주소에서 끝의 /admin을 뺀 것입니다. https://로 시작합니다.
+  token:
+    name: Home Assistant용 token
+    description: GadgetBase 관리 화면에서 만든 token입니다. 개발용 token은 쓰지 않습니다.
