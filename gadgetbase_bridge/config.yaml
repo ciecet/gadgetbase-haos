@@ -1,7 +1,7 @@
 name: GadgetBase Bridge
 version: "0.1.0"
 slug: gadgetbase_bridge
-description: GadgetBase의 gadget을 Home Assistant 기기로 보여 주고 재부팅합니다
+description: GadgetBase의 gadget을 Home Assistant 기기로 보여 주고 restart합니다
 url: https://github.com/ciecet/gadgetbase-haos
 stage: experimental
 arch:

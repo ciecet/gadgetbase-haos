@@ -22,9 +22,9 @@ broker의 주소와 비밀번호는 Home Assistant가 알려 주므로 적지 �
 | 이름 | 뜻 |
 |---|---|
 | 연결 | server에 연결되어 있는지. 스스로 쉬는 중이거나 연결하지 않는 gadget app이 실행 중이면 "알 수 없음"입니다 |
-| 상태 | 실행 중, 설치 중, 재부팅 중, 끊김 등 |
+| 상태 | 실행 중, 설치 중, restart 중, 끊김 등 |
 | gadget app | gadget에 설치된 app의 이름과 버전 |
-| 재부팅 | 누르면 gadget을 재부팅합니다. 꺼져 있던 gadget은 다음에 연결될 때 재부팅합니다 |
+| restart | 누르면 gadget을 restart합니다. 꺼져 있던 gadget은 다음에 연결될 때 restart합니다 |
 
 - 5초마다 server에 묻습니다.
 - server에 닿지 않거나 token이 틀리면 모든 gadget이 "사용할 수 없음"이 됩니다. 이유는 **Log** 탭에 있습니다.

@@ -25,7 +25,7 @@ DISCOVERY_RE = re.compile(r"homeassistant/device/gadgetbase_([^/]+)/config")
 RESTART_RE = re.compile(rf"{BASE}/([^/]+)/restart")
 
 STATES = {"running": "실행 중", "starting": "시작하는 중", "installing": "설치 중", "waiting": "기다리는 중"}
-LINKS = {"restarting": "재부팅 중", "scheduled": "쉬는 중", "app": "연결하지 않는 app 실행 중"}
+LINKS = {"restarting": "restart 중", "scheduled": "쉬는 중", "app": "연결하지 않는 app 실행 중"}
 
 
 def log(text):
@@ -61,7 +61,7 @@ def describe(gadget):
     if link == "restarting":
         status = LINKS[link]
     elif gadget.get("restartWaits"):
-        status = "재부팅 기다리는 중"
+        status = "restart 기다리는 중"
     elif link == "open":
         state = reported.get("state")
         status = STATES.get(state, state or "연결됨")
@@ -96,7 +96,7 @@ def discovery(gadget):
                              value_template="{{ value_json.status }}"),
             "app": entity("sensor", "app", "gadget app", icon="mdi:application-outline",
                           value_template="{{ value_json.app }}"),
-            "restart": entity("button", "restart", "재부팅", device_class="restart",
+            "restart": entity("button", "restart", "restart", device_class="restart",
                               command_topic=f"{BASE}/{tid}/restart"),
         },
     }
@@ -152,9 +152,9 @@ class Bridge:
             return
         try:
             fetch(f"{self.api}/{urllib.parse.quote(gadget_id, safe='')}/restart", self.token, "POST")
-            log(f"{gadget_id}: 재부팅을 보냈습니다")
+            log(f"{gadget_id}: restart를 보냈습니다")
         except (OSError, ValueError) as error:
-            log(f"{gadget_id}: 재부팅을 보내지 못했습니다: {reason(error)}")
+            log(f"{gadget_id}: restart를 보내지 못했습니다: {reason(error)}")
 
     def poll(self):
         try:

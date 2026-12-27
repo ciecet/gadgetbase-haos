@@ -97,7 +97,7 @@ class BridgeTest(unittest.TestCase):
         self.until(lambda: self.topics["gadgetbase/bridge"] == "online")
         self.client.publish(RESTART, "PRESS")
         self.until(lambda: self.server.restarts == ["a0b1c2d3e4f5"])
-        self.until(lambda: self.state()["status"] == "재부팅 기다리는 중")
+        self.until(lambda: self.state()["status"] == "restart 기다리는 중")
 
     def test_retained_restart_is_ignored(self):
         self.until(lambda: self.topics["gadgetbase/bridge"] == "online")
