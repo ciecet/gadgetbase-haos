@@ -1,0 +1,7 @@
+configuration:
+  server_url:
+    name: GadgetBase server URL
+    description: The address of the admin page without the trailing /admin. Must start with https://.
+  token:
+    name: Token for Home Assistant
+    description: Created on the GadgetBase admin page. Do not use a development token.
